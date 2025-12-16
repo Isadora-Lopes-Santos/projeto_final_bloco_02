@@ -1,6 +1,7 @@
 import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Param, ParseIntPipe, Post, Put } from "@nestjs/common";
 import { CategoriaService } from "../services/categoria.service";
 import { Categoria } from "../entities/categoria.entity";
+import { DeleteResult } from "typeorm";
 
 @Controller("/categorias")
 export class CategoriaController {
@@ -18,9 +19,9 @@ export class CategoriaController {
     return this.categoriaService.findById(id)
   }
 
-  @Get('/nome/:nome')
+  @Get("/nome/:nome")
   @HttpCode(HttpStatus.OK)
-  findByName(@Param('nome') nome: string): Promise<Categoria[]> {
+  findByName(@Param("nome") nome: string): Promise<Categoria[]> {
     return this.categoriaService.findByName(nome)
   }
 
@@ -38,7 +39,7 @@ export class CategoriaController {
 
   @Delete('/:id')
   @HttpCode(HttpStatus.NO_CONTENT)
-  delete(@Param('id', ParseIntPipe) id: number){
+  delete(@Param('id', ParseIntPipe) id: number): Promise<DeleteResult>{
     return this.categoriaService.delete(id)
   }
 

@@ -11,13 +11,16 @@ export class CategoriaService {
     ) { }
 
     async findAll(): Promise<Categoria[]> {
-        return await this.categoriaRepository.find()
+        return await this.categoriaRepository.find({
+            relations: { produto: true } // msm funçao do LEFT JOIN
+        })
     }
 
     async findById(id: number): Promise<Categoria> {
         const categoria = await this.categoriaRepository.findOne({
             where: { id },
-        });
+            relations: { produto: true }
+        })
         if (!categoria)
             throw new HttpException('Categoria não encontrada!', HttpStatus.NOT_FOUND)
         
@@ -26,7 +29,8 @@ export class CategoriaService {
 
     async findByName(nome: string): Promise<Categoria[]> {
         return await this.categoriaRepository.find({
-            where:{ nome: ILike(`%${nome}%`)}
+            where:{ nome: ILike(`%${nome}%`)},
+            relations: { produto: true }
         })
     }
 
